@@ -1,7 +1,7 @@
 (kicad_pcb
-	(version 20241229)
+	(version 20260206)
 	(generator "pcbnew")
-	(generator_version "9.0")
+	(generator_version "10.0")
 	(general
 		(thickness 1.6)
 		(legacy_teardrops no)
@@ -36,7 +36,20 @@
 	(setup
 		(pad_to_mask_clearance 0)
 		(allow_soldermask_bridges_in_footprints no)
-		(tenting front back)
+		(tenting
+			(front yes)
+			(back yes)
+		)
+		(covering
+			(front no)
+			(back no)
+		)
+		(plugging
+			(front no)
+			(back no)
+		)
+		(capping no)
+		(filling no)
 		(pcbplotparams
 			(layerselection 0x00000000_00000000_55555555_5755f5ff)
 			(plot_on_all_layers_selection 0x00000000_00000000_00000000_00000000)
@@ -45,15 +58,12 @@
 			(usegerberattributes yes)
 			(usegerberadvancedattributes yes)
 			(creategerberjobfile yes)
-			(dashed_line_dash_ratio 12.000000)
-			(dashed_line_gap_ratio 3.000000)
+			(dashed_line_dash_ratio 12)
+			(dashed_line_gap_ratio 3)
 			(svgprecision 4)
 			(plotframeref no)
 			(mode 1)
 			(useauxorigin no)
-			(hpglpennumber 1)
-			(hpglpenspeed 20)
-			(hpglpendiameter 15.000000)
 			(pdf_front_fp_property_popups yes)
 			(pdf_back_fp_property_popups yes)
 			(pdf_metadata yes)
@@ -77,18 +87,6 @@
 			(outputdirectory "")
 		)
 	)
-	(net 0 "")
-	(net 1 "+12V")
-	(net 2 "Net-(D1-A)")
-	(net 3 "+IN")
-	(net 4 "GND")
-	(net 5 "Net-(R1-Pad2)")
-	(net 6 "Net-(Q1-B)")
-	(net 7 "COMUM")
-	(net 8 "Net-(L1-A)")
-	(net 9 "Net-(R3-Pad1)")
-	(net 10 "NO")
-	(net 11 "NC")
 	(footprint "Package_SO:OnSemi_751EP_SOIC-4_3.9x4.725mm_P2.54mm"
 		(layer "F.Cu")
 		(uuid "10523fcb-e259-4515-a635-66ce21065a4f")
@@ -147,6 +145,7 @@
 		(sheetname "/")
 		(sheetfile "MODULE RELAY SMD.kicad_sch")
 		(attr smd)
+		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
 			(start -2.06 2.4725)
 			(end -2.06 2.305)
@@ -356,7 +355,7 @@
 			(size 2.1 1.55)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.16129)
-			(net 5 "Net-(R1-Pad2)")
+			(net "Net-(R1-Pad2)")
 			(pintype "passive")
 			(uuid "67c97567-9b0d-47f2-9f68-24f7b41f7c7b")
 		)
@@ -365,7 +364,7 @@
 			(size 2.1 1.55)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.16129)
-			(net 4 "GND")
+			(net "GND")
 			(pintype "passive")
 			(uuid "42856f03-77e7-453a-8ae8-a4d007c5b24f")
 		)
@@ -374,7 +373,7 @@
 			(size 2.1 1.55)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.16129)
-			(net 9 "Net-(R3-Pad1)")
+			(net "Net-(R3-Pad1)")
 			(pintype "passive")
 			(uuid "7815d01c-c596-4eec-94c2-092beee9138e")
 		)
@@ -383,7 +382,7 @@
 			(size 2.1 1.55)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.16129)
-			(net 1 "+12V")
+			(net "+12V")
 			(pintype "passive")
 			(uuid "7e291970-4afa-4f08-8908-e7d4cd80586a")
 		)
@@ -459,6 +458,7 @@
 		(sheetname "/")
 		(sheetfile "MODULE RELAY SMD.kicad_sch")
 		(attr through_hole)
+		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
 			(start 12.62 -4.12)
 			(end 12.62 3.92)
@@ -1006,7 +1006,7 @@
 			(drill 1.3)
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
-			(net 10 "NO")
+			(net "NO")
 			(pinfunction "Pin_1")
 			(pintype "passive")
 			(uuid "1a7b3ebe-574e-4226-8fab-850e0eacd7e9")
@@ -1017,7 +1017,7 @@
 			(drill 1.3)
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
-			(net 7 "COMUM")
+			(net "COMUM")
 			(pinfunction "Pin_2")
 			(pintype "passive")
 			(uuid "46727450-7002-4a77-a4d3-85db0e83b637")
@@ -1028,7 +1028,7 @@
 			(drill 1.3)
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
-			(net 11 "NC")
+			(net "NC")
 			(pinfunction "Pin_3")
 			(pintype "passive")
 			(uuid "68844ec6-16ae-42da-af87-8d3d52e44e16")
@@ -1103,6 +1103,7 @@
 			)
 		)
 		(attr exclude_from_pos_files exclude_from_bom)
+		(duplicate_pad_numbers_are_jumpers no)
 		(fp_circle
 			(center 0 0)
 			(end 3.2 0)
@@ -1193,6 +1194,7 @@
 		(sheetname "/")
 		(sheetfile "MODULE RELAY SMD.kicad_sch")
 		(attr through_hole)
+		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
 			(start -3.12 3.92)
 			(end -0.3 3.92)
@@ -1740,7 +1742,7 @@
 			(drill 1.3)
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
-			(net 1 "+12V")
+			(net "+12V")
 			(pinfunction "Pin_1")
 			(pintype "passive")
 			(uuid "4422d1ba-0b47-4332-a5dc-0ca17e78a263")
@@ -1751,7 +1753,7 @@
 			(drill 1.3)
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
-			(net 3 "+IN")
+			(net "+IN")
 			(pinfunction "Pin_2")
 			(pintype "passive")
 			(uuid "7ee4f950-474e-4dbe-a464-7b3c8e34308e")
@@ -1762,7 +1764,7 @@
 			(drill 1.3)
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
-			(net 4 "GND")
+			(net "GND")
 			(pinfunction "Pin_3")
 			(pintype "passive")
 			(uuid "19b0a2cd-4bc5-446e-885c-0ac6a3ffc69f")
@@ -1952,6 +1954,7 @@
 		(sheetname "/")
 		(sheetfile "MODULE RELAY SMD.kicad_sch")
 		(attr smd)
+		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
 			(start 0.825 -1.65)
 			(end 0.825 -1.35)
@@ -2156,7 +2159,7 @@
 			(at -1.05 -0.95 90)
 			(size 1.3 0.6)
 			(layers "F.Cu" "F.Mask" "F.Paste")
-			(net 6 "Net-(Q1-B)")
+			(net "Net-(Q1-B)")
 			(pinfunction "B")
 			(pintype "input")
 			(solder_mask_margin 0.07)
@@ -2166,7 +2169,7 @@
 			(at -1.05 0.95 90)
 			(size 1.3 0.6)
 			(layers "F.Cu" "F.Mask" "F.Paste")
-			(net 4 "GND")
+			(net "GND")
 			(pinfunction "E")
 			(pintype "passive")
 			(solder_mask_margin 0.07)
@@ -2176,7 +2179,7 @@
 			(at 1.05 0 90)
 			(size 1.3 0.6)
 			(layers "F.Cu" "F.Mask" "F.Paste")
-			(net 2 "Net-(D1-A)")
+			(net "Net-(D1-A)")
 			(pinfunction "C")
 			(pintype "passive")
 			(solder_mask_margin 0.07)
@@ -2248,6 +2251,7 @@
 			)
 		)
 		(attr board_only exclude_from_pos_files exclude_from_bom)
+		(duplicate_pad_numbers_are_jumpers no)
 		(fp_poly
 			(pts
 				(xy 0.450054 0.503352) (xy 0.450054 0.631268) (xy 0.003515 0.817287) (xy -0.057936 0.842872) (xy -0.116952 0.867415)
@@ -2426,6 +2430,7 @@
 			)
 		)
 		(attr board_only exclude_from_pos_files exclude_from_bom)
+		(duplicate_pad_numbers_are_jumpers no)
 		(fp_poly
 			(pts
 				(xy -2.322691 2.031369) (xy -2.322691 2.228208) (xy -2.850218 2.228208) (xy -3.377744 2.228208)
@@ -2886,6 +2891,7 @@
 			)
 		)
 		(attr board_only exclude_from_pos_files exclude_from_bom)
+		(duplicate_pad_numbers_are_jumpers no)
 		(fp_poly
 			(pts
 				(xy 0.247402 -0.83442) (xy 0.273846 -0.834165) (xy 0.480605 -0.831632) (xy 0.209286 -0.212691) (xy 0.164818 -0.111126)
@@ -3050,6 +3056,7 @@
 			)
 		)
 		(attr board_only exclude_from_pos_files exclude_from_bom)
+		(duplicate_pad_numbers_are_jumpers no)
 		(fp_poly
 			(pts
 				(xy 0.450054 0.503352) (xy 0.450054 0.631268) (xy 0.003515 0.817287) (xy -0.057936 0.842872) (xy -0.116952 0.867415)
@@ -3232,6 +3239,7 @@
 			)
 		)
 		(attr exclude_from_pos_files exclude_from_bom)
+		(duplicate_pad_numbers_are_jumpers no)
 		(fp_circle
 			(center 0 0)
 			(end 3.2 0)
@@ -3316,6 +3324,7 @@
 			)
 		)
 		(attr board_only exclude_from_pos_files exclude_from_bom)
+		(duplicate_pad_numbers_are_jumpers no)
 		(fp_poly
 			(pts
 				(xy 0.450054 0.053139) (xy 0.450054 0.180895) (xy 0.003288 0.367042) (xy -0.058172 0.392638) (xy -0.117196 0.417192)
@@ -3501,6 +3510,7 @@
 		(sheetname "/")
 		(sheetfile "MODULE RELAY SMD.kicad_sch")
 		(attr smd)
+		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
 			(start -0.227064 0.735)
 			(end 0.227064 0.735)
@@ -3606,7 +3616,7 @@
 			(size 1.025 1.4)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.243902)
-			(net 1 "+12V")
+			(net "+12V")
 			(pintype "passive")
 			(uuid "b34a0e37-73d2-4895-9f24-6b2b46cb8b6a")
 		)
@@ -3615,7 +3625,7 @@
 			(size 1.025 1.4)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.243902)
-			(net 8 "Net-(L1-A)")
+			(net "Net-(L1-A)")
 			(pintype "passive")
 			(uuid "ea0074a0-d271-47be-97b4-12b5d5e55e36")
 		)
@@ -3689,6 +3699,7 @@
 			)
 		)
 		(attr exclude_from_pos_files exclude_from_bom)
+		(duplicate_pad_numbers_are_jumpers no)
 		(fp_circle
 			(center 0 0)
 			(end 3.2 0)
@@ -3780,6 +3791,7 @@
 		(sheetname "/")
 		(sheetfile "MODULE RELAY SMD.kicad_sch")
 		(attr through_hole)
+		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
 			(start -1.4 -7.8)
 			(end -1.4 -1.2)
@@ -4086,7 +4098,7 @@
 			(drill 1.3)
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
-			(net 7 "COMUM")
+			(net "COMUM")
 			(pintype "passive")
 			(uuid "323a5c6a-20f9-423f-9553-28266fbadc4f")
 		)
@@ -4096,7 +4108,7 @@
 			(drill 1)
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
-			(net 2 "Net-(D1-A)")
+			(net "Net-(D1-A)")
 			(pintype "passive")
 			(uuid "05bf1174-6579-4253-8ccf-a87a7d5e6c8c")
 		)
@@ -4106,7 +4118,7 @@
 			(drill 1.3)
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
-			(net 10 "NO")
+			(net "NO")
 			(pintype "passive")
 			(uuid "1ed9350f-3d19-4604-bb70-07d9087ee798")
 		)
@@ -4116,7 +4128,7 @@
 			(drill 1.3)
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
-			(net 11 "NC")
+			(net "NC")
 			(pintype "passive")
 			(uuid "b64a42e0-ab8c-4a5d-af98-113d5a87fd82")
 		)
@@ -4126,7 +4138,7 @@
 			(drill 1)
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
-			(net 1 "+12V")
+			(net "+12V")
 			(pintype "passive")
 			(uuid "3628a7db-277c-4928-b830-1b3e040b124f")
 		)
@@ -4203,6 +4215,7 @@
 		(sheetname "/")
 		(sheetfile "MODULE RELAY SMD.kicad_sch")
 		(attr smd)
+		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
 			(start -0.227064 -0.735)
 			(end 0.227064 -0.735)
@@ -4308,7 +4321,7 @@
 			(size 1.025 1.4)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.243902)
-			(net 3 "+IN")
+			(net "+IN")
 			(pintype "passive")
 			(uuid "8b45ae86-809a-4d76-acb1-5d488101a089")
 		)
@@ -4317,7 +4330,7 @@
 			(size 1.025 1.4)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.243902)
-			(net 5 "Net-(R1-Pad2)")
+			(net "Net-(R1-Pad2)")
 			(pintype "passive")
 			(uuid "bde13cd2-2010-485b-aeac-4c915b86e715")
 		)
@@ -4391,6 +4404,7 @@
 			)
 		)
 		(attr exclude_from_pos_files exclude_from_bom)
+		(duplicate_pad_numbers_are_jumpers no)
 		(fp_circle
 			(center 0 0)
 			(end 3.2 0)
@@ -4508,6 +4522,7 @@
 		(sheetname "/")
 		(sheetfile "MODULE RELAY SMD.kicad_sch")
 		(attr smd)
+		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
 			(start -3.51 1.65)
 			(end 2 1.65)
@@ -4683,7 +4698,7 @@
 			(size 2.5 1.8)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.1388888889)
-			(net 1 "+12V")
+			(net "+12V")
 			(pinfunction "K")
 			(pintype "passive")
 			(uuid "4d64909d-72d3-47d1-88ac-38f8fd9c9b68")
@@ -4693,7 +4708,7 @@
 			(size 2.5 1.8)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.1388888889)
-			(net 2 "Net-(D1-A)")
+			(net "Net-(D1-A)")
 			(pinfunction "A")
 			(pintype "passive")
 			(uuid "89db88c4-609a-4633-9e43-b09bfdeec5ce")
@@ -4764,6 +4779,7 @@
 			)
 		)
 		(attr board_only exclude_from_pos_files exclude_from_bom)
+		(duplicate_pad_numbers_are_jumpers no)
 		(fp_poly
 			(pts
 				(xy 0.450054 0.053139) (xy 0.450054 0.180895) (xy 0.003288 0.367042) (xy -0.058172 0.392638) (xy -0.117196 0.417192)
@@ -4949,6 +4965,7 @@
 		(sheetname "/")
 		(sheetfile "MODULE RELAY SMD.kicad_sch")
 		(attr smd)
+		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
 			(start -0.227064 0.735)
 			(end 0.227064 0.735)
@@ -5054,7 +5071,7 @@
 			(size 1.025 1.4)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.243902)
-			(net 4 "GND")
+			(net "GND")
 			(pintype "passive")
 			(uuid "a9454766-5e99-455a-a2cb-ceb10e54b35b")
 		)
@@ -5063,7 +5080,7 @@
 			(size 1.025 1.4)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.243902)
-			(net 6 "Net-(Q1-B)")
+			(net "Net-(Q1-B)")
 			(pintype "passive")
 			(uuid "0ab36246-f10d-4636-b529-cc68b3c5d6ea")
 		)
@@ -5153,6 +5170,7 @@
 		(sheetname "/")
 		(sheetfile "MODULE RELAY SMD.kicad_sch")
 		(attr smd)
+		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
 			(start -1.685 0.96)
 			(end 1 0.96)
@@ -5278,7 +5296,7 @@
 			(size 0.975 1.4)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
-			(net 2 "Net-(D1-A)")
+			(net "Net-(D1-A)")
 			(pinfunction "K")
 			(pintype "passive")
 			(uuid "22305af4-6749-407d-93c4-d1297513ba32")
@@ -5288,7 +5306,7 @@
 			(size 0.975 1.4)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
-			(net 8 "Net-(L1-A)")
+			(net "Net-(L1-A)")
 			(pinfunction "A")
 			(pintype "passive")
 			(uuid "467a5aed-6433-4101-b2c5-9455bb4418dd")
@@ -5366,6 +5384,7 @@
 		(sheetname "/")
 		(sheetfile "MODULE RELAY SMD.kicad_sch")
 		(attr smd)
+		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
 			(start -0.227064 0.735)
 			(end 0.227064 0.735)
@@ -5471,7 +5490,7 @@
 			(size 1.025 1.4)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.243902)
-			(net 9 "Net-(R3-Pad1)")
+			(net "Net-(R3-Pad1)")
 			(pintype "passive")
 			(uuid "9f010527-f500-4d50-b830-b8ba011a9699")
 		)
@@ -5480,7 +5499,7 @@
 			(size 1.025 1.4)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.243902)
-			(net 6 "Net-(Q1-B)")
+			(net "Net-(Q1-B)")
 			(pintype "passive")
 			(uuid "c3af3a3f-a4fa-4bde-90d8-d7e5f8a9ba85")
 		)
@@ -5520,17 +5539,6 @@
 		(uuid "1bdb0882-4aa1-40b5-bf69-ee023b8e049f")
 	)
 	(gr_circle
-		(center 133.55 67)
-		(end 135.55 67)
-		(stroke
-			(width 0.2)
-			(type solid)
-		)
-		(fill no)
-		(layer "F.SilkS")
-		(uuid "92db57c9-a5be-4a0f-b6d1-dcd3eb3805fb")
-	)
-	(gr_circle
 		(center 133.55 42.275)
 		(end 135.55 42.275)
 		(stroke
@@ -5540,6 +5548,17 @@
 		(fill no)
 		(layer "F.SilkS")
 		(uuid "f76b51fb-c394-4e14-b837-0c4bacd96bbd")
+	)
+	(gr_circle
+		(center 133.55 67)
+		(end 135.55 67)
+		(stroke
+			(width 0.2)
+			(type solid)
+		)
+		(fill no)
+		(layer "F.SilkS")
+		(uuid "92db57c9-a5be-4a0f-b6d1-dcd3eb3805fb")
 	)
 	(gr_rect
 		(start 74.45 38.42)
@@ -5552,10 +5571,10 @@
 		(layer "Edge.Cuts")
 		(uuid "d91bd699-56ef-4c1d-9bd3-16144c4b0fa4")
 	)
-	(gr_text "NO"
-		(at 126.34 59.83 0)
+	(gr_text "IN"
+		(at 79.1 63.6 0)
 		(layer "F.SilkS" knockout)
-		(uuid "0d1b7bcb-240f-4cbb-8b74-2c16f4d90876")
+		(uuid "ec1c22da-49a6-4720-a8ff-0b1de7f9dfc6")
 		(effects
 			(font
 				(size 1 1)
@@ -5576,82 +5595,10 @@
 			)
 		)
 	)
-	(gr_text "NC"
-		(at 126.23 49.88 0)
-		(layer "F.SilkS" knockout)
-		(uuid "382267ea-0af7-43ff-9c8b-a3cb9d941b32")
-		(effects
-			(font
-				(size 1 1)
-				(thickness 0.2)
-				(bold yes)
-			)
-		)
-	)
 	(gr_text "GND"
 		(at 85.21 59.95 0)
 		(layer "F.SilkS" knockout)
 		(uuid "436d6c18-5886-4d12-aff6-28d39f747c6e")
-		(effects
-			(font
-				(size 1 1)
-				(thickness 0.2)
-				(bold yes)
-			)
-		)
-	)
-	(gr_text "COM"
-		(at 126.36 54.67 0)
-		(layer "F.SilkS" knockout)
-		(uuid "8b2090e0-283c-4f25-b6e6-f9e69387921e")
-		(effects
-			(font
-				(size 1 1)
-				(thickness 0.2)
-				(bold yes)
-			)
-		)
-	)
-	(gr_text "ISOLATED MODULE RELAY HIGH LEVEL TRIGGER"
-		(at 105.87 68.03 0)
-		(layer "F.SilkS" knockout)
-		(uuid "9e80e776-9d5b-4286-b3e5-d6cfe7989d92")
-		(effects
-			(font
-				(size 1.3 1.3)
-				(thickness 0.2)
-				(bold yes)
-			)
-		)
-	)
-	(gr_text "MADE IN BRAZIL"
-		(at 112.67 42.55 0)
-		(layer "F.SilkS" knockout)
-		(uuid "a57f1df3-d829-4a04-91e9-fae2e92c0f06")
-		(effects
-			(font
-				(size 1.3 1.3)
-				(thickness 0.2)
-				(bold yes)
-			)
-		)
-	)
-	(gr_text "IN"
-		(at 79.1 63.6 0)
-		(layer "F.SilkS" knockout)
-		(uuid "ec1c22da-49a6-4720-a8ff-0b1de7f9dfc6")
-		(effects
-			(font
-				(size 1 1)
-				(thickness 0.2)
-				(bold yes)
-			)
-		)
-	)
-	(gr_text "OUT"
-		(at 132.37 64.04 0)
-		(layer "F.SilkS" knockout)
-		(uuid "f6284334-f410-4118-a909-7d4c18700832")
 		(effects
 			(font
 				(size 1 1)
@@ -5684,12 +5631,84 @@
 			)
 		)
 	)
+	(gr_text "NC"
+		(at 126.23 49.88 0)
+		(layer "F.SilkS" knockout)
+		(uuid "382267ea-0af7-43ff-9c8b-a3cb9d941b32")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.2)
+				(bold yes)
+			)
+		)
+	)
+	(gr_text "NO"
+		(at 126.34 59.83 0)
+		(layer "F.SilkS" knockout)
+		(uuid "0d1b7bcb-240f-4cbb-8b74-2c16f4d90876")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.2)
+				(bold yes)
+			)
+		)
+	)
+	(gr_text "COM"
+		(at 126.36 54.67 0)
+		(layer "F.SilkS" knockout)
+		(uuid "8b2090e0-283c-4f25-b6e6-f9e69387921e")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.2)
+				(bold yes)
+			)
+		)
+	)
+	(gr_text "OUT"
+		(at 132.37 64.04 0)
+		(layer "F.SilkS" knockout)
+		(uuid "f6284334-f410-4118-a909-7d4c18700832")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.2)
+				(bold yes)
+			)
+		)
+	)
+	(gr_text "ISOLATED MODULE RELAY HIGH LEVEL TRIGGER"
+		(at 105.87 68.03 0)
+		(layer "F.SilkS" knockout)
+		(uuid "9e80e776-9d5b-4286-b3e5-d6cfe7989d92")
+		(effects
+			(font
+				(size 1.3 1.3)
+				(thickness 0.2)
+				(bold yes)
+			)
+		)
+	)
+	(gr_text "MADE IN BRAZIL"
+		(at 112.67 42.55 0)
+		(layer "F.SilkS" knockout)
+		(uuid "a57f1df3-d829-4a04-91e9-fae2e92c0f06")
+		(effects
+			(font
+				(size 1.3 1.3)
+				(thickness 0.2)
+				(bold yes)
+			)
+		)
+	)
 	(segment
 		(start 105.23 48.71)
 		(end 100.8 48.71)
 		(width 1)
 		(layer "F.Cu")
-		(net 1)
+		(net "+12V")
 		(uuid "25c41724-4ddc-405b-9ccf-bafa832a2c4c")
 	)
 	(segment
@@ -5697,7 +5716,7 @@
 		(end 81.5625 47.36)
 		(width 1)
 		(layer "F.Cu")
-		(net 1)
+		(net "+12V")
 		(uuid "4ab7e298-0989-46bd-8463-6803ad4a62a8")
 	)
 	(segment
@@ -5705,7 +5724,7 @@
 		(end 105.23 48.71)
 		(width 1)
 		(layer "F.Cu")
-		(net 1)
+		(net "+12V")
 		(uuid "50a98c79-1775-441b-a6fe-af57ffe9b39d")
 	)
 	(segment
@@ -5713,7 +5732,7 @@
 		(end 100.8 48.71)
 		(width 1)
 		(layer "F.Cu")
-		(net 1)
+		(net "+12V")
 		(uuid "6a33f95d-1d63-43be-9337-a482e786e8e5")
 	)
 	(segment
@@ -5721,7 +5740,7 @@
 		(end 94.682597 56.69076)
 		(width 1)
 		(layer "F.Cu")
-		(net 1)
+		(net "+12V")
 		(uuid "6f8b24de-3f25-4d83-b972-1853319ebb40")
 	)
 	(segment
@@ -5729,7 +5748,7 @@
 		(end 99.45 47.36)
 		(width 1)
 		(layer "F.Cu")
-		(net 1)
+		(net "+12V")
 		(uuid "754d8782-ee3c-4787-8248-a6b9b3763dbf")
 	)
 	(segment
@@ -5737,7 +5756,7 @@
 		(end 105.23 48.71)
 		(width 1)
 		(layer "F.Cu")
-		(net 1)
+		(net "+12V")
 		(uuid "7e11fef0-0a62-4d04-97df-80bb844c62ca")
 	)
 	(segment
@@ -5745,7 +5764,7 @@
 		(end 79.1125 49.81)
 		(width 1)
 		(layer "F.Cu")
-		(net 1)
+		(net "+12V")
 		(uuid "89a4b578-79a4-4a92-9628-1bbfbca3fdb9")
 	)
 	(segment
@@ -5753,7 +5772,7 @@
 		(end 101.638452 52.301548)
 		(width 1)
 		(layer "F.Cu")
-		(net 1)
+		(net "+12V")
 		(uuid "8b87de68-e849-4b0c-a33f-cfd95eb38674")
 	)
 	(segment
@@ -5761,7 +5780,7 @@
 		(end 94.589218 54.920782)
 		(width 1)
 		(layer "F.Cu")
-		(net 1)
+		(net "+12V")
 		(uuid "953b7af3-db84-443f-8b15-56e5358c4357")
 	)
 	(segment
@@ -5769,7 +5788,7 @@
 		(end 94.77 56.778163)
 		(width 1)
 		(layer "F.Cu")
-		(net 1)
+		(net "+12V")
 		(uuid "998423f4-8575-4330-9321-0aad55b3705b")
 	)
 	(segment
@@ -5777,7 +5796,7 @@
 		(end 94.77 60.0175)
 		(width 0.5)
 		(layer "F.Cu")
-		(net 1)
+		(net "+12V")
 		(uuid "a4c6ec6e-79c6-4ca2-9f4f-e0bd7b209cc4")
 	)
 	(segment
@@ -5785,7 +5804,7 @@
 		(end 107.79 48.71)
 		(width 1)
 		(layer "F.Cu")
-		(net 1)
+		(net "+12V")
 		(uuid "fa3b3815-923a-419a-977c-26287c5df875")
 	)
 	(segment
@@ -5793,7 +5812,7 @@
 		(end 106.29 59.21)
 		(width 1)
 		(layer "F.Cu")
-		(net 2)
+		(net "Net-(D1-A)")
 		(uuid "0692ef2b-8cb5-4a45-b8da-62db413f612f")
 	)
 	(segment
@@ -5801,7 +5820,7 @@
 		(end 101.808452 59.21)
 		(width 1)
 		(layer "F.Cu")
-		(net 2)
+		(net "Net-(D1-A)")
 		(uuid "2ff733e8-4015-414e-b77f-8deac92d813d")
 	)
 	(segment
@@ -5809,7 +5828,7 @@
 		(end 99.472903 56.677097)
 		(width 1)
 		(layer "F.Cu")
-		(net 2)
+		(net "Net-(D1-A)")
 		(uuid "42f1807f-5827-4e56-aed9-e06898947389")
 	)
 	(segment
@@ -5817,7 +5836,7 @@
 		(end 101.638452 59.04)
 		(width 1)
 		(layer "F.Cu")
-		(net 2)
+		(net "Net-(D1-A)")
 		(uuid "44f03ebc-d6ad-4017-917f-adcee52631c2")
 	)
 	(segment
@@ -5825,7 +5844,7 @@
 		(end 101.638452 58.06)
 		(width 1)
 		(layer "F.Cu")
-		(net 2)
+		(net "Net-(D1-A)")
 		(uuid "6ff5732f-b119-4940-9bc6-ce702dabaf68")
 	)
 	(segment
@@ -5833,7 +5852,7 @@
 		(end 101.638452 56.677097)
 		(width 0.5)
 		(layer "F.Cu")
-		(net 2)
+		(net "Net-(D1-A)")
 		(uuid "7c534b2e-d39d-4bc9-8732-837cef78d570")
 	)
 	(segment
@@ -5841,7 +5860,7 @@
 		(end 101.638452 59.706548)
 		(width 1)
 		(layer "F.Cu")
-		(net 2)
+		(net "Net-(D1-A)")
 		(uuid "7dbe334c-d1c5-4cd4-a5ea-0a4830b5dfaa")
 	)
 	(segment
@@ -5849,7 +5868,7 @@
 		(end 101.638452 56.677097)
 		(width 1)
 		(layer "F.Cu")
-		(net 2)
+		(net "Net-(D1-A)")
 		(uuid "a9da618c-85ed-4386-bce3-6077c29a9201")
 	)
 	(segment
@@ -5857,7 +5876,7 @@
 		(end 97.69 58.46)
 		(width 1)
 		(layer "F.Cu")
-		(net 2)
+		(net "Net-(D1-A)")
 		(uuid "adfb0893-84be-4922-9b32-bfd6596c4b68")
 	)
 	(segment
@@ -5865,7 +5884,7 @@
 		(end 101.638452 56.677097)
 		(width 1)
 		(layer "F.Cu")
-		(net 2)
+		(net "Net-(D1-A)")
 		(uuid "fd2113ee-fbc5-40cd-ba3f-ef69f825598a")
 	)
 	(segment
@@ -5873,7 +5892,7 @@
 		(end 107.75 60.75)
 		(width 1)
 		(layer "B.Cu")
-		(net 2)
+		(net "Net-(D1-A)")
 		(uuid "aad6e430-cf17-4f11-aad6-51cf6d4d61dd")
 	)
 	(segment
@@ -5881,7 +5900,7 @@
 		(end 87.99835 54.81)
 		(width 1)
 		(layer "F.Cu")
-		(net 3)
+		(net "+IN")
 		(uuid "509f20ca-92b3-4a96-be88-74503dac6e69")
 	)
 	(segment
@@ -5889,7 +5908,7 @@
 		(end 88.018677 54.789673)
 		(width 1)
 		(layer "F.Cu")
-		(net 3)
+		(net "+IN")
 		(uuid "e4fbbd80-d538-4c6c-83d0-613c2a5e965e")
 	)
 	(segment
@@ -5897,7 +5916,7 @@
 		(end 79.1425 54.78)
 		(width 1)
 		(layer "B.Cu")
-		(net 3)
+		(net "+IN")
 		(uuid "570230e6-70b4-4bd8-8f18-8edd01ae87d1")
 	)
 	(segment
@@ -5905,7 +5924,7 @@
 		(end 94.682597 51.917403)
 		(width 1)
 		(layer "F.Cu")
-		(net 5)
+		(net "Net-(R1-Pad2)")
 		(uuid "7cd7a0dd-9095-4e67-ace0-695021e033c0")
 	)
 	(segment
@@ -5913,7 +5932,7 @@
 		(end 93.635327 52.964673)
 		(width 1)
 		(layer "F.Cu")
-		(net 5)
+		(net "Net-(R1-Pad2)")
 		(uuid "ced84768-9f83-4763-8e5d-c6cffe98e880")
 	)
 	(segment
@@ -5921,7 +5940,7 @@
 		(end 94.682597 50.19076)
 		(width 1)
 		(layer "F.Cu")
-		(net 5)
+		(net "Net-(R1-Pad2)")
 		(uuid "e735b23d-0ec6-433e-934a-60b04d61de5d")
 	)
 	(segment
@@ -5929,7 +5948,7 @@
 		(end 98.95 64.69)
 		(width 1)
 		(layer "F.Cu")
-		(net 6)
+		(net "Net-(Q1-B)")
 		(uuid "0b924412-2f3f-44de-8a3b-f1ef2c435a3b")
 	)
 	(segment
@@ -5937,7 +5956,7 @@
 		(end 89.02 63.43)
 		(width 1)
 		(layer "F.Cu")
-		(net 6)
+		(net "Net-(Q1-B)")
 		(uuid "21d6a7ca-05fa-4f8c-abe4-1ad5e7fba090")
 	)
 	(segment
@@ -5945,7 +5964,7 @@
 		(end 91.895 62.835)
 		(width 1)
 		(layer "F.Cu")
-		(net 6)
+		(net "Net-(Q1-B)")
 		(uuid "2efff12f-e8e2-4419-aa86-1b742450260e")
 	)
 	(segment
@@ -5953,7 +5972,7 @@
 		(end 90.28 64.69)
 		(width 1)
 		(layer "F.Cu")
-		(net 6)
+		(net "Net-(Q1-B)")
 		(uuid "360033c7-8a37-43e8-a306-22c3e5b63832")
 	)
 	(segment
@@ -5961,7 +5980,7 @@
 		(end 93.75 64.69)
 		(width 1)
 		(layer "F.Cu")
-		(net 6)
+		(net "Net-(Q1-B)")
 		(uuid "3d8cea0a-0e86-497f-88ba-b48b48302d65")
 	)
 	(segment
@@ -5969,7 +5988,7 @@
 		(end 100.66 62.98)
 		(width 1)
 		(layer "F.Cu")
-		(net 6)
+		(net "Net-(Q1-B)")
 		(uuid "4584b778-1590-4388-814a-36c9c214e610")
 	)
 	(segment
@@ -5977,7 +5996,7 @@
 		(end 93.75 64.69)
 		(width 1)
 		(layer "F.Cu")
-		(net 6)
+		(net "Net-(Q1-B)")
 		(uuid "7a839fe4-eb36-4414-84fa-4ce38c211fdc")
 	)
 	(segment
@@ -5985,7 +6004,7 @@
 		(end 89.02 61.8425)
 		(width 1)
 		(layer "F.Cu")
-		(net 6)
+		(net "Net-(Q1-B)")
 		(uuid "f124c57f-9b3d-4e10-82c0-4f92da854d9c")
 	)
 	(segment
@@ -5993,7 +6012,7 @@
 		(end 132.32 54.66)
 		(width 3)
 		(layer "B.Cu")
-		(net 7)
+		(net "COMUM")
 		(uuid "7bf6bf25-1523-422c-97e9-5f5cc5534ba3")
 	)
 	(segment
@@ -6001,7 +6020,7 @@
 		(end 97.69 61.8675)
 		(width 0.5)
 		(layer "F.Cu")
-		(net 8)
+		(net "Net-(L1-A)")
 		(uuid "96865369-7468-407b-a3b0-f8c7d57f45c7")
 	)
 	(segment
@@ -6009,7 +6028,7 @@
 		(end 97.665 61.8425)
 		(width 0.5)
 		(layer "F.Cu")
-		(net 8)
+		(net "Net-(L1-A)")
 		(uuid "aa911a2a-775c-4286-8485-545bc188f10a")
 	)
 	(segment
@@ -6017,7 +6036,7 @@
 		(end 91.895 56.938357)
 		(width 1)
 		(layer "F.Cu")
-		(net 9)
+		(net "Net-(R3-Pad1)")
 		(uuid "1b831b47-d2aa-4460-8127-7234c94c48dc")
 	)
 	(segment
@@ -6025,7 +6044,7 @@
 		(end 92.142597 56.69076)
 		(width 1)
 		(layer "F.Cu")
-		(net 9)
+		(net "Net-(R3-Pad1)")
 		(uuid "81851ee3-7633-4872-b7b1-dc10332cc4fd")
 	)
 	(segment
@@ -6033,7 +6052,7 @@
 		(end 132.39 59.73)
 		(width 3)
 		(layer "B.Cu")
-		(net 10)
+		(net "NO")
 		(uuid "adf6d66e-4d77-49d1-8826-6ac96f763f39")
 	)
 	(segment
@@ -6041,7 +6060,7 @@
 		(end 131.41 60.71)
 		(width 3)
 		(layer "B.Cu")
-		(net 10)
+		(net "NO")
 		(uuid "f536d863-b37e-4d69-937d-acc79dc7356d")
 	)
 	(segment
@@ -6049,7 +6068,7 @@
 		(end 132.39 49.73)
 		(width 3)
 		(layer "B.Cu")
-		(net 11)
+		(net "NC")
 		(uuid "7d6dbbae-5ce7-4346-95a6-5aa2ab080a90")
 	)
 	(segment
@@ -6057,12 +6076,11 @@
 		(end 131.32 48.66)
 		(width 3)
 		(layer "B.Cu")
-		(net 11)
+		(net "NC")
 		(uuid "b1ce7af3-b713-4b8a-a642-5948faa123c3")
 	)
 	(zone
-		(net 4)
-		(net_name "GND")
+		(net "GND")
 		(layers "F.Cu" "B.Cu")
 		(uuid "c8287576-aa5c-44a0-9b0c-5380ee6a85b9")
 		(hatch none 0.5)
@@ -6070,10 +6088,10 @@
 			(clearance 0.3)
 		)
 		(min_thickness 0.25)
-		(filled_areas_thickness no)
 		(fill yes
 			(thermal_gap 0.5)
 			(thermal_bridge_width 0.5)
+			(island_removal_mode 0)
 		)
 		(polygon
 			(pts
