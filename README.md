@@ -4,7 +4,7 @@
 
 # MODULE RELAY SMD
 
-**Módulo de relé isolado com acionamento por nível alto (High Level Trigger), circuito totalmente SMD, isolação óptica via PC817 e relé 12VDC / 15A**
+**Módulo de relé isolado com acionamento por nível alto (High Level Trigger), circuito totalmente SMD, acionamento por optoacoplador (LTV-357T) e relé 12VDC / 15A**
 
 [![KiCad](https://img.shields.io/badge/KiCad-10-blue?logo=kicad&logoColor=white)](https://www.kicad.org/)
 [![Relé](https://img.shields.io/badge/Rel%C3%A9-12VDC%2015A-darkred)](.)
@@ -42,11 +42,11 @@
 
 ## Visão Geral
 
-**MODULE RELAY SMD** é um módulo de acionamento de relé com **isolação galvânica total** entre o circuito de controle e a carga, projetado pela **ZAT ELECTRONIC** utilizando **KiCad 10**. O módulo foi desenvolvido com componentes **SMD** para um layout compacto e profissional.
+**MODULE RELAY SMD** é um módulo de acionamento de relé com **acionamento por optoacoplador** (a entrada +IN e a bobina usam o mesmo GND do borne J1: não há isolação galvânica entre controle e alimentação; os contatos do relé são isolados da bobina), projetado pela **ZAT ELECTRONIC** utilizando **KiCad 10**. O módulo foi desenvolvido com componentes **SMD** para um layout compacto e profissional.
 
-O circuito utiliza o optoacoplador **PC817S** para isolar eletricamente o sinal de controle (proveniente de microcontroladores como Arduino, ESP32, etc.) do circuito de potência. O transistor **MMBT2222A** (SOT-23) aciona a bobina do relé de **12VDC / 15A**, capaz de comutar cargas de até **15A em 125VAC ou 24VDC**.
+O circuito utiliza o optoacoplador **LTV-357T** (SOP-4, equivalente EL357N) para acoplar o sinal de controle (proveniente de microcontroladores como Arduino, ESP32, etc.) do circuito de potência. O transistor **MMBT2222A** (SOT-23) aciona a bobina do relé de **12VDC / 15A**, capaz de comutar cargas de até **15A em 125VAC ou 24VDC**.
 
-> ⚡ **High Level Trigger** — o relé é acionado com sinal lógico alto (+3,3V ou +5V) no pino de entrada, com proteção por isolação óptica para máxima segurança do microcontrolador.
+> ⚡ **High Level Trigger** — o relé é acionado com sinal lógico alto (+3,3V ou +5V) no pino de entrada, com o LED do optoacoplador como carga do pino do microcontrolador.
 
 ---
 
@@ -56,7 +56,7 @@ O circuito utiliza o optoacoplador **PC817S** para isolar eletricamente o sinal 
 
 <img src="imagem_1.png" alt="Vista Superior" width="700"/>
 
-*Vista superior — relé, optoacoplador PC817S, transistor SOT-23 e bornes KRE*
+*Vista superior — relé, optoacoplador SOP-4, transistor SOT-23 e bornes KRE (render da versão original)*
 
 <br/>
 
@@ -71,9 +71,9 @@ O circuito utiliza o optoacoplador **PC817S** para isolar eletricamente o sinal 
 ## Funcionalidades
 
 - ✅ **Relé 12VDC / 15A** — bobina 12VDC, contatos 15A 125VAC / 15A 24VDC
-- ✅ **Isolação óptica via PC817S** — proteção galvânica total entre controle e carga
-- ✅ **Transistor MMBT2222A-TP** (SOT-23) — driver de base para acionamento da bobina
-- ✅ **Diodo de roda livre 1N4007** (SMD SMA) — proteção contra tensão reversa da bobina
+- ✅ **Optoacoplador LTV-357T** (SOP-4) — aciona o driver; controle e bobina compartilham o GND
+- ✅ **Transistor MMBT2222A** (SOT-23) — driver de base para acionamento da bobina
+- ✅ **Diodo de roda livre S1M** (SMA, equivalente SMD do 1N4007) — proteção contra tensão reversa da bobina
 - ✅ **LED de status SMD 0805** — indicação visual de relé acionado
 - ✅ **High Level Trigger** — compatível com 3,3V e 5V (Arduino, ESP32, Raspberry Pi, etc.)
 - ✅ **Bornes KRE parafuso** (3 pinos, passo 5,0mm) — conexão robusta para entrada e saída
@@ -87,26 +87,20 @@ O circuito utiliza o optoacoplador **PC817S** para isolar eletricamente o sinal 
 ```
 Microcontrolador / Sinal de Controle
         │
-    +IN ●──[R1 470Ω]──► PC817S (LED interno)
-    GND ●──────────────► PC817S (GND interno)
-                               │
-                         (Isolação óptica)
-                               │
-                        PC817S (Transistor)
-                               │
-              +12V ──[R2]──► Base MMBT2222A
-                               │
-                        Coletor MMBT2222A
-                               │
-                    [R3]──► Bobina K1 (Relé 12V)
-                               │
-                         [D1 1N4007] ← Flyback
-                               │
-                        GND ───┘
+    +IN ●──[R1 220Ω]──► U1 LTV-357T (LED, pino 1) ── pino 2 ── GND
+                               │ (acoplamento óptico)
+    +12V ─────────────► U1 coletor (pino 4)
+                        U1 emissor (pino 3) ──[R2 4,7kΩ]──┬──► Base Q1 MMBT2222A
+                                                        [R4 10kΩ]
+                                                          │
+                                                         GND
+    +12V ──┬──────────────┬─────────[R3 470Ω]──[D1 LED]──┐
+       [Bobina K1]   [D2 S1M] (roda livre)               │
+           └──────────────┴──────────────────────────────┴──► Coletor Q1 (emissor no GND)
 
                     Contatos do Relé (J2 — OUT)
                     ┌──────────────────────────┐
-                    │  COM │  NO  │  NC        │
+                    │  NO  │ COMUM │  NC       │
                     └──────────────────────────┘
                     Carga: até 15A / 125VAC
 ```
@@ -124,9 +118,9 @@ Microcontrolador / Sinal de Controle
 | **Tipo de contato** | SPDT (Form C) — NO, NC, COM |
 | **Tensão de alimentação do módulo** | +12V |
 | **Tensão de controle (sinal IN)** | 3,3V a 5V (High Level Trigger) |
-| **Isolação** | Óptica — PC817S |
-| **Transistor driver** | MMBT2222A-TP (SOT-23, NPN) |
-| **Diodo de proteção** | 1N4007 (SMD SMA) |
+| **Optoacoplador** | LTV-357T (SOP-4) — GND comum com a bobina |
+| **Transistor driver** | MMBT2222A (SOT-23, NPN) |
+| **Diodo de proteção** | S1M (SMA) |
 | **LED de status** | SMD 0805 |
 | **Resistores** | SMD 0805 |
 | **Conectores** | Borne KRE parafuso 3 pinos, passo 5,0mm |
@@ -139,17 +133,17 @@ Microcontrolador / Sinal de Controle
 
 | Ref | Componente | Valor / Parte | Encapsulamento |
 |-----|-----------|--------------|----------------|
-| K1 | Relé de Potência | 12VDC / 15A | PTH (bobina SMD pad) |
-| U1 | Optoacoplador | PC817S | SOP-4 SMD |
-| Q1 | Transistor NPN | MMBT2222A-TP | SOT-23 SMD |
-| D1 | Diodo de Roda Livre | 1N4007 | SMA SMD |
-| L1 | LED de Status | LED | 0805 SMD |
-| R1 | Resistor de entrada (opto) | 470Ω | 0805 SMD |
-| R2 | Resistor de base (transistor) | 4,7KΩ | 0805 SMD |
-| R3 | Resistor pull-down | 10KΩ | 0805 SMD |
-| R4 | Resistor de LED | 220Ω | 0805 SMD |
+| K1 | Relé de Potência | AY1RC2 12VDC / 15A | PTH (pinagem SANYOU SRD) |
+| U1 | Optoacoplador | LTV-357T (equiv. EL357N) | SOP-4 2,54 mm SMD |
+| Q1 | Transistor NPN | MMBT2222A | SOT-23 SMD |
+| D2 | Diodo de Roda Livre | S1M (1N4007 SMD) | SMA SMD |
+| D1 | LED de Status | LED | 0805 SMD |
+| R1 | Resistor de entrada (LED do opto) | 220Ω | 0805 SMD |
+| R2 | Resistor série da base | 4,7kΩ | 0805 SMD |
+| R4 | Resistor pull-down da base | 10kΩ | 0805 SMD |
+| R3 | Resistor do LED de status | 470Ω | 0805 SMD |
 | J1 | Borne de Entrada (Controle) | +12V, +IN, GND | KRE 3 pinos 5,0mm |
-| J2 | Borne de Saída (Carga) | COM, NO, NC | KRE 3 pinos 5,0mm |
+| J2 | Borne de Saída (Carga) | NO, COMUM, NC | KRE 3 pinos 5,0mm |
 
 ---
 
@@ -167,8 +161,8 @@ Microcontrolador / Sinal de Controle
 
 | Pino | Sinal | Descrição |
 |------|-------|-----------|
-| 1 | COM | Terminal comum do relé |
-| 2 | NO | Normalmente aberto (fecha quando acionado) |
+| 1 | NO | Normalmente aberto (fecha quando acionado) |
+| 2 | COMUM | Terminal comum do relé |
 | 3 | NC | Normalmente fechado (abre quando acionado) |
 
 ---
@@ -176,7 +170,7 @@ Microcontrolador / Sinal de Controle
 ## Aplicações
 
 - 🏠 **Automação residencial** — acionamento de lâmpadas, tomadas e ventiladores
-- 🤖 **Projetos com Arduino e ESP32** — controle de cargas AC com isolação galvânica
+- 🤖 **Projetos com Arduino e ESP32** — controle de cargas AC
 - 🏭 **Automação industrial leve** — acionamento de solenoides, motores e atuadores
 - 💡 **Controle de iluminação** — painéis de LED de alta potência e luminárias
 - 🔌 **Proteção de circuitos** — isolação entre lógica de baixa tensão e rede elétrica
@@ -188,19 +182,18 @@ Microcontrolador / Sinal de Controle
 
 ```
 MODULE_RELAY_SMD/
-├── MODULE_RELAY_SMD.kicad_pro    # Arquivo de projeto KiCad
-├── MODULE_RELAY_SMD.kicad_sch    # Esquemático (KiCad 10)
+├── MODULE_RELAY_SMD.kicad_pro    # Arquivo de projeto KiCad 10
+├── MODULE_RELAY_SMD.kicad_sch    # Esquemático: capa A2 (índice das folhas)
+├── RELAY.kicad_sch               # Folha 02: optoacoplador + driver + relé
+├── CONN.kicad_sch                # Folha 03: bornes IN / OUT + PWR_FLAG
 ├── MODULE_RELAY_SMD.kicad_pcb    # Layout da PCB (KiCad 10)
-├── MODULE_RELAY_SMD.kicad_prl    # Configurações locais do projeto
-├── packages3D/                   # Modelos 3D arquivados (STEP / WRL)
-│   ├── PC817S.STEP
-│   ├── Relé_12VDC_15A.STEP
-│   ├── DG306-5.0-03P-12-00AH.STEP
-│   ├── Transistor-sot-23.step
-│   └── ...
-├── fp-info-cache                 # Cache de footprints
+├── MODULE_RELAY_SMD.kicad_prl    # Configurações locais
+├── MODULE_RELAY_SMD.kicad_dru    # Regras customizadas (vazio: version 1)
+├── Zat_TitleBlock.kicad_wks      # Title block ZAT ELECTRONIC
+├── packages3D/                   # Modelos 3D arquivados (referência)
 ├── imagem_1.png                  # Render superior da PCB
 ├── imagem_2.png                  # Render isométrico da PCB
+├── LEIA-ME_REVISAO_R01.md        # O que mudou na revisão R01
 └── README.md
 ```
 
