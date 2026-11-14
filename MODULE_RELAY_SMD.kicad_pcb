@@ -388,7 +388,7 @@
 			(uuid "0873332f-89c8-48f6-a25c-dd45d7cc4034")
 		)
 		(embedded_fonts no)
-		(model "${KICAD10_3DMODEL_DIR}/Package_SO.3dshapes/SO-4_4.4x3.6mm_P2.54mm.step"
+		(model "${KIPRJMOD}/packages3D/SO-4_4.4x3.6mm_P2.54mm.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -898,7 +898,7 @@
 			(uuid "421ad122-a417-493d-a356-c5cd8109ad66")
 		)
 		(embedded_fonts no)
-		(model "${ZAT_3D}/BORNE KRE VARIOS/DG306-5.0-03P-12-00AH.STEP"
+		(model "${KIPRJMOD}/packages3D/DG306-5.0-03P-12-00AH.STEP"
 			(offset
 				(xyz -2.5 4 0)
 			)
@@ -1496,7 +1496,7 @@
 			(uuid "504707e7-e258-4d42-ad1c-33a24f12a63e")
 		)
 		(embedded_fonts no)
-		(model "${ZAT_3D}/BORNE KRE VARIOS/DG306-5.0-03P-12-00AH.STEP"
+		(model "${KIPRJMOD}/packages3D/DG306-5.0-03P-12-00AH.STEP"
 			(offset
 				(xyz -2.5 4 0)
 			)
@@ -2005,7 +2005,7 @@
 			(uuid "10ad0c59-330c-4b6a-b67e-6a3c9c5bb875")
 		)
 		(embedded_fonts no)
-		(model "${KICAD10_3DMODEL_DIR}/Package_TO_SOT_SMD.3dshapes/SOT-23.step"
+		(model "${KIPRJMOD}/packages3D/SOT-23.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -3506,7 +3506,7 @@
 			(uuid "c00b1a83-a9ac-466b-88bb-ae61f8607b5a")
 		)
 		(embedded_fonts no)
-		(model "${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0805_2012Metric.step"
+		(model "${KIPRJMOD}/packages3D/R_0805_2012Metric.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -4067,7 +4067,7 @@
 			(uuid "4014e80d-65d4-4100-ab62-0004d92d5a43")
 		)
 		(embedded_fonts no)
-		(model "${ZAT_3D}/RELE/RELÉ AY1RC2 12VDC 15A.STEP"
+		(model "${KIPRJMOD}/packages3D/RELÉ AY1RC2 12VDC 15A.STEP"
 			(offset
 				(xyz 8 0 15)
 			)
@@ -4238,7 +4238,7 @@
 			(uuid "c7458d88-6e9f-43ed-8cbb-64ec7e7989f9")
 		)
 		(embedded_fonts no)
-		(model "${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0805_2012Metric.step"
+		(model "${KIPRJMOD}/packages3D/R_0805_2012Metric.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -4654,7 +4654,7 @@
 			(uuid "7c00314a-7875-4f2e-ac99-32554d25fcd6")
 		)
 		(embedded_fonts no)
-		(model "${KICAD10_3DMODEL_DIR}/Diode_SMD.3dshapes/D_SMA.step"
+		(model "${KIPRJMOD}/packages3D/D_SMA.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -5021,7 +5021,7 @@
 			(uuid "e63e9e9f-9dd6-4f43-8083-aa2f12b08d02")
 		)
 		(embedded_fonts no)
-		(model "${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0805_2012Metric.step"
+		(model "${KIPRJMOD}/packages3D/R_0805_2012Metric.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -5256,7 +5256,7 @@
 			(uuid "d4876033-f240-4278-9dd5-8c3bdde2c624")
 		)
 		(embedded_fonts no)
-		(model "${KICAD10_3DMODEL_DIR}/LED_SMD.3dshapes/LED_0805_2012Metric.step"
+		(model "${KIPRJMOD}/packages3D/LED_0805_2012Metric.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -5427,7 +5427,7 @@
 			(uuid "207f859a-e4bb-4fa8-b65d-35ae07d8c233")
 		)
 		(embedded_fonts no)
-		(model "${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0805_2012Metric.step"
+		(model "${KIPRJMOD}/packages3D/R_0805_2012Metric.step"
 			(offset
 				(xyz 0 0 0)
 			)
